@@ -58,7 +58,7 @@ interface KehadiranData {
 }
 
 const endpoint =
-  "https://script.google.com/macros/s/AKfycbwD3y9xel4lQ469wfchpkUSUlyLtDfSkRph5IUYPJixRj0h75OmCXepJR1Fs06xVYUg/exec";
+  "https://script.google.com/macros/s/AKfycbz8XlGjRpPPeSreiVdOLzPvdz1qB4kT0-zM2B1BBd73coZiCCp1LM0Fm5myVi40t-q4/exec";
 
 const throttle = (func: Function, delay: number) => {
   let timeoutId: ReturnType<typeof setTimeout> | null = null;
@@ -859,7 +859,7 @@ const InputNilai = () => {
     const sas = !isNaN(nilaiSAS) ? nilaiSAS : 0;
 
     const nilaiRapor = (sas * 2 + avgTP + avgBAB) / 4;
-    return String(Math.round(nilaiRapor));
+    return nilaiRapor.toFixed(2);
   };
 
   const handleInputChange = (
@@ -1837,9 +1837,9 @@ const InputNilai = () => {
           const x = colPositions[idx + 1];
           const w = colWidths[idx + 1];
           const value =
-            row[header] !== undefined && row[header] !== null
-              ? String(row[header])
-              : "";
+            header === "Data24" && row[header]
+              ? Number(row[header]).toFixed(2).replace(".", ",")
+              : String(row[header] ?? "");
           const isNama = header === "Data4";
 
           doc.text(
@@ -2907,7 +2907,9 @@ const InputNilai = () => {
                             textAlign: header === "Data4" ? "left" : "center",
                           }}
                         >
-                          {row[header] || ""}
+                          {header === "Data24" && row[header]
+                            ? Number(row[header]).toFixed(2).replace(".", ",")
+                            : row[header] || ""}
                         </div>
                       ) : (
                         <input
