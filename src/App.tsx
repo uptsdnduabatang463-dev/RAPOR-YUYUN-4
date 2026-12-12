@@ -58,7 +58,7 @@ interface KehadiranData {
 }
 
 const endpoint =
-  "https://script.google.com/macros/s/AKfycbw1XCg9sThNjFeefyzvSPLB35OUwsHv-5C41zg50XxIbhaDv7hT1Ejuytd19FsY96-c/exec";
+  "https://script.google.com/macros/s/AKfycbwD3y9xel4lQ469wfchpkUSUlyLtDfSkRph5IUYPJixRj0h75OmCXepJR1Fs06xVYUg/exec";
 
 const throttle = (func: Function, delay: number) => {
   let timeoutId: ReturnType<typeof setTimeout> | null = null;
@@ -999,6 +999,24 @@ const InputNilai = () => {
     setIsSaving(true);
 
     const updates: Array<{ rowIndex: number; values: string[] }> = [];
+
+    // Hitung ulang nilai rapor semua siswa
+    const cols = [
+      ...Array.from({ length: 15 }, (_, i) => `Data${i + 5}`),
+      "Data22",
+    ];
+    actualData.forEach((r) => {
+      r.Data24 = cols.some((c) => String(r[c] ?? "") !== "")
+        ? calculateNilaiRapor(r)
+        : "";
+    });
+
+    // Hitung ulang ranking
+    const semua = actualData.map((r) => Number(r.Data24));
+    actualData.forEach((r) => {
+      const n = Number(r.Data24);
+      r.Data25 = n > 0 ? String(semua.filter((x) => x > n).length + 1) : "";
+    });
 
     // ✅ Kirim SEMUA baris (bukan hanya changedRows) agar ranking sinkron
     actualData.forEach((rowData: any, rowIndex: number) => {
